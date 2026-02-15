@@ -1,0 +1,50 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.3.15/schema.json",
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "recommended": true,
+            "correctness": {
+                "noUnusedVariables": "error",
+                "noUnusedImports": "error"
+            },
+            "suspicious": {
+                "noConsole": "off"
+            },
+            "style": {
+                "useConst": "error"
+            },
+            "complexity": {
+                "noExtraBooleanCast": "warn",
+                "noImportantStyles": "off"
+            },
+            "a11y": {
+                "useAltText": "error",
+                "useAriaPropsForRole": "error",
+                "useValidAriaRole": "error"
+            }
+        }
+    },
+    "formatter": {
+        "enabled": true,
+        "formatWithErrors": false,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 100
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single",
+            "semicolons": "always",
+            "trailingCommas": "es5"
+        }
+    },
+    "css": {
+        "linter": {
+            "enabled": true
+        },
+        "formatter": {
+            "enabled": true
+        }
+    }
+}

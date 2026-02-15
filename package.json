@@ -1,0 +1,33 @@
+{
+    "name": "zen-clock-workshop",
+    "version": "1.0.0",
+    "description": "A beautiful, aesthetic clock and breathing exercise app - educational workshop repository",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "start": "npx serve .",
+        "test": "npx serve .",
+        "lint": "npx @biomejs/biome check .",
+        "lint:fix": "npx @biomejs/biome check --write .",
+        "format": "npx @biomejs/biome format --write ."
+    },
+    "devDependencies": {
+        "@biomejs/biome": "^2.2.4",
+        "serve": "^14.2.4"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    },
+    "keywords": [
+        "clock",
+        "breathing",
+        "mindfulness",
+        "meditation",
+        "timer",
+        "vanilla-js",
+        "workshop",
+        "open-source"
+    ],
+    "author": "Zen Clock Contributors",
+    "license": "MIT"
+}

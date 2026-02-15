@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Clock - Test Suite</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #1a1a2e;
+            color: #e8e8f0;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .summary {
+            background: #0f0f23;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .summary-item {
+            text-align: center;
+        }
+        
+        .summary-value {
+            font-size: 2rem;
+            font-weight: 200;
+        }
+        
+        .summary-label {
+            font-size: 0.8rem;
+            color: #9090a8;
+        }
+        
+        .passed .summary-value { color: #4ade80; }
+        .failed .summary-value { color: #f87171; }
+        
+        .test-list {
+            list-style: none;
+        }
+        
+        .test-suite {
+            margin-bottom: 1rem;
+            background: #16213e;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .suite-header {
+            padding: 0.75rem 1rem;
+            background: #0f0f23;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .suite-name {
+            font-weight: 500;
+        }
+        
+        .suite-count {
+            font-size: 0.85rem;
+            color: #9090a8;
+        }
+        
+        .test-item {
+            padding: 0.5rem 1rem;
+            border-top: 1px solid #252550;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .test-name {
+            font-size: 0.9rem;
+        }
+        
+        .test-status {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+        
+        .test-status.pass {
+            background: rgba(74, 222, 128, 0.2);
+            color: #4ade80;
+        }
+        
+        .test-status.fail {
+            background: rgba(248, 113, 113, 0.2);
+            color: #f87171;
+        }
+        
+        .error-message {
+            padding: 0.5rem 1rem;
+            background: rgba(248, 113, 113, 0.1);
+            color: #f87171;
+            font-size: 0.8rem;
+            font-family: monospace;
+        }
+        
+        .run-btn {
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto 2rem;
+            padding: 0.75rem 1.5rem;
+            background: #6b8cce;
+            border: none;
+            border-radius: 8px;
+            color: #1a1a2e;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .run-btn:hover {
+            background: #8ba8dd;
+        }
+        
+        .run-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #9090a8;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Zen Clock Test Suite</h1>
+        
+        <div class="summary">
+            <div class="summary-item passed">
+                <div class="summary-value" id="passed-count">-</div>
+                <div class="summary-label">Passed</div>
+            </div>
+            <div class="summary-item failed">
+                <div class="summary-value" id="failed-count">-</div>
+                <div class="summary-label">Failed</div>
+            </div>
+        </div>
+        
+        <button class="run-btn" id="run-btn">Run Tests</button>
+        
+        <div id="test-output">
+            <p class="loading">Click "Run Tests" to execute the test suite</p>
+        </div>
+    </div>
+    
+    <script type="module">
+        import { TestRunner } from './test-runner.js';
+
+        
+        const runBtn = document.getElementById('run-btn');
+        const output = document.getElementById('test-output');
+        const passedEl = document.getElementById('passed-count');
+        const failedEl = document.getElementById('failed-count');
+        
+        async function loadTests() {
+            const tests = [];
+            
+            try {
+                await import('./utils.test.js');
+                tests.push('utils');
+            } catch (e) {
+                console.error('Failed to load utils tests:', e);
+            }
+            
+            try {
+                await import('./storage.test.js');
+                tests.push('storage');
+            } catch (e) {
+                console.error('Failed to load storage tests:', e);
+            }
+            
+            return tests;
+        }
+        
+        function renderResults(results) {
+            const grouped = {};
+            
+            for (const result of results.results) {
+                const suite = result.name.split(' ')[0];
+                if (!grouped[suite]) {
+                    grouped[suite] = [];
+                }
+                grouped[suite].push(result);
+            }
+            
+            let html = '';
+            
+            for (const [suite, tests] of Object.entries(grouped)) {
+                const passed = tests.filter(t => t.status === 'PASS').length;
+                const total = tests.length;
+                
+                html += `
+                    <div class="test-suite">
+                        <div class="suite-header">
+                            <span class="suite-name">${suite}</span>
+                            <span class="suite-count">${passed}/${total} passed</span>
+                        </div>
+                        <ul class="test-list">
+                `;
+                
+                for (const test of tests) {
+                    html += `
+                        <li class="test-item">
+                            <span class="test-name">${test.name}</span>
+                            <span class="test-status ${test.status.toLowerCase()}">${test.status}</span>
+                        </li>
+                    `;
+                    
+                    if (test.error) {
+                        html += `<li class="error-message">${test.error}</li>`;
+                    }
+                }
+                
+                html += '</ul></div>';
+            }
+            
+            output.innerHTML = html;
+        }
+        
+        runBtn.addEventListener('click', async () => {
+            runBtn.disabled = true;
+            output.innerHTML = '<p class="loading">Running tests...</p>';
+            
+            try {
+                await loadTests();
+                
+                const results = await TestRunner.run();
+                
+                passedEl.textContent = results.passed;
+                failedEl.textContent = results.failed;
+                
+                renderResults(results);
+            } catch (error) {
+                output.innerHTML = `<p class="error-message">Error running tests: ${error.message}</p>`;
+            }
+            
+            runBtn.disabled = false;
+        });
+    </script>
+</body>
+</html>

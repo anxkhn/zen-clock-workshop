@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beautiful, aesthetic clock and breathing exercise app for mindfulness and focus">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Zen Clock - Mindful Time & Breathing</title>
+    <link rel="stylesheet" href="src/css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231a1a2e'/></svg>">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Zen Clock</h1>
+            <nav class="nav-tabs" role="navigation" aria-label="Main navigation">
+                <button class="tab-btn active" data-tab="clock" aria-selected="true" role="tab">Clock</button>
+                <button class="tab-btn" data-tab="breathing" aria-selected="false" role="tab">Breathe</button>
+                <button class="tab-btn" data-tab="timer" aria-selected="false" role="tab">Timer</button>
+                <button class="tab-btn" data-tab="settings" aria-selected="false" role="tab">Settings</button>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <section id="clock-panel" class="panel active" role="tabpanel" aria-labelledby="clock-tab">
+                <div class="clock-container">
+                    <div class="analog-clock" aria-label="Analog clock display">
+                        <div class="clock-face">
+                            <div class="clock-marks"></div>
+                            <div class="clock-hand hour-hand"></div>
+                            <div class="clock-hand minute-hand"></div>
+                            <div class="clock-hand second-hand"></div>
+                            <div class="clock-center"></div>
+                        </div>
+                    </div>
+                    <div class="digital-clock" aria-live="polite">
+                        <span class="time-display">00:00:00</span>
+                        <span class="date-display"></span>
+                    </div>
+                    <div class="timezone-selector">
+                        <label for="timezone-select">Timezone</label>
+                        <select id="timezone-select" class="timezone-select">
+                            <option value="local">Local Time</option>
+                            <option value="UTC">UTC</option>
+                            <option value="America/New_York">New York</option>
+                            <option value="America/Los_Angeles">Los Angeles</option>
+                            <option value="Europe/London">London</option>
+                            <option value="Europe/Paris">Paris</option>
+                            <option value="Asia/Tokyo">Tokyo</option>
+                            <option value="Asia/Dubai">Dubai</option>
+                            <option value="Australia/Sydney">Sydney</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section id="breathing-panel" class="panel" role="tabpanel" aria-labelledby="breathing-tab">
+                <div class="breathing-container">
+                    <div class="breathing-circle" aria-label="Breathing exercise animation">
+                        <div class="breathing-inner">
+                            <span class="breathing-text">Ready</span>
+                            <span class="breathing-count"></span>
+                        </div>
+                    </div>
+                    <div class="breathing-controls">
+                        <button class="breathing-btn start-btn">Start</button>
+                        <button class="breathing-btn pause-btn" disabled>Pause</button>
+                        <button class="breathing-btn reset-btn">Reset</button>
+                    </div>
+                    <div class="breathing-pattern">
+                        <label for="pattern-select">Breathing Pattern</label>
+                        <select id="pattern-select" class="pattern-select">
+                            <option value="4-7-8">4-7-8 (Relaxing)</option>
+                            <option value="4-4-4">4-4-4 (Box Breathing)</option>
+                            <option value="5-5">5-5 (Equal Breathing)</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                        <div class="custom-pattern-inputs hidden">
+                            <div class="input-group">
+                                <label for="inhale-input">Inhale (s)</label>
+                                <input type="number" id="inhale-input" min="1" max="30" value="4">
+                            </div>
+                            <div class="input-group">
+                                <label for="hold-input">Hold (s)</label>
+                                <input type="number" id="hold-input" min="0" max="30" value="7">
+                            </div>
+                            <div class="input-group">
+                                <label for="exhale-input">Exhale (s)</label>
+                                <input type="number" id="exhale-input" min="1" max="30" value="8">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="breathing-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Cycles</span>
+                            <span class="stat-value" id="cycle-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Time</span>
+                            <span class="stat-value" id="total-time">0:00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="timer-panel" class="panel" role="tabpanel" aria-labelledby="timer-tab">
+                <div class="timer-container">
+                    <div class="timer-display" aria-live="polite">
+                        <span class="timer-time">00:00:00</span>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="timer-btn start-btn">Start</button>
+                        <button class="timer-btn pause-btn" disabled>Pause</button>
+                        <button class="timer-btn lap-btn" disabled>Lap</button>
+                        <button class="timer-btn reset-btn">Reset</button>
+                    </div>
+                    <div class="timer-mode">
+                        <label for="timer-mode-select">Mode</label>
+                        <select id="timer-mode-select">
+                            <option value="stopwatch">Stopwatch</option>
+                            <option value="countdown">Countdown</option>
+                        </select>
+                        <div class="countdown-inputs hidden">
+                            <div class="input-group">
+                                <label for="countdown-minutes">Minutes</label>
+                                <input type="number" id="countdown-minutes" min="0" max="999" value="5">
+                            </div>
+                            <div class="input-group">
+                                <label for="countdown-seconds">Seconds</label>
+                                <input type="number" id="countdown-seconds" min="0" max="59" value="0">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lap-times" aria-label="Lap times">
+                        <h3>Lap Times</h3>
+                        <ul class="lap-list"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="settings-panel" class="panel" role="tabpanel" aria-labelledby="settings-tab">
+                <div class="settings-container">
+                    <h2>Settings</h2>
+                    
+                    <div class="settings-group">
+                        <h3>Appearance</h3>
+                        <div class="setting-item">
+                            <label for="theme-select">Theme</label>
+                            <select id="theme-select">
+                                <option value="zen-dark">Zen Dark</option>
+                                <option value="zen-light">Zen Light</option>
+                                <option value="ocean">Ocean</option>
+                                <option value="forest">Forest</option>
+                                <option value="sunset">Sunset</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="font-select">Font Style</label>
+                            <select id="font-select">
+                                <option value="system">System Default</option>
+                                <option value="serif">Serif</option>
+                                <option value="mono">Monospace</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="clock-size">Clock Size</label>
+                            <input type="range" id="clock-size" min="150" max="400" value="280">
+                            <span class="range-value">280px</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Sound</h3>
+                        <div class="setting-item">
+                            <label for="sound-toggle">Enable Sound</label>
+                            <input type="checkbox" id="sound-toggle" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label for="volume-slider">Volume</label>
+                            <input type="range" id="volume-slider" min="0" max="100" value="50">
+                            <span class="range-value">50%</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Data</h3>
+                        <div class="setting-item">
+                            <button class="action-btn export-btn">Export Settings</button>
+                            <button class="action-btn import-btn">Import Settings</button>
+                            <input type="file" id="import-file" accept=".json" class="hidden">
+                        </div>
+                        <div class="setting-item">
+                            <button class="action-btn danger reset-all-btn">Reset All Settings</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-preview">
+                        <h3>Current Settings Preview</h3>
+                        <pre class="settings-json"></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Zen Clock - A mindfulness companion</p>
+            <button class="fullscreen-btn" title="Toggle fullscreen">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                </svg>
+            </button>
+        </footer>
+    </div>
+
+    <script type="module" src="src/js/app.js"></script>
+</body>
+</html>

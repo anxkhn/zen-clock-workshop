@@ -4,7 +4,7 @@ import {
     clamp,
     debounce,
     EventEmitter,
-    formatDate,
+
     formatTime,
     generateId,
     getDayOfYear,

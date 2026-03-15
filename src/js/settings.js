@@ -21,7 +21,7 @@ export class Settings extends EventEmitter {
             themeSelect: document.getElementById('theme-select'),
             fontSelect: document.getElementById('font-select'),
             clockSize: document.getElementById('clock-size'),
-            clockSizeValue: document.querySelector('.setting-item .range-value'),
+            clockSizeValue: document.getElementById('clock-size-value'),
             soundToggle: document.getElementById('sound-toggle'),
             volumeSlider: document.getElementById('volume-slider'),
             volumeValue: document.querySelectorAll('.range-value')[1],

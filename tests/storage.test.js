@@ -94,7 +94,6 @@ describe('Storage Module', () => {
     });
 
     it('should handle quota exceeded gracefully', () => {
-        const handledError = false;
         const originalSetItem = localStorage.setItem.bind(localStorage);
 
         localStorage.setItem = () => {

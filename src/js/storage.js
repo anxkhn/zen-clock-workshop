@@ -7,6 +7,11 @@ export class Storage {
         this.setupChangeListener();
     }
 
+    /**
+     * Checks if localStorage is available and functional.
+     * @public
+     * @returns {boolean} True if localStorage is available.
+     */
     checkAvailability() {
         try {
             const test = '__storage_test__';
@@ -79,6 +84,10 @@ export class Storage {
         }
     }
 
+    /**
+     * Handles QuotaExceededError by clearing cache and removing oldest item.
+     * @private
+     */
     handleQuotaExceeded() {
         this.cache.clear();
         const oldestKey = this.findOldestKey();
@@ -87,6 +96,11 @@ export class Storage {
         }
     }
 
+    /**
+     * Finds the oldest key in localStorage with zen-clock- prefix.
+     * @private
+     * @returns {string|null} The oldest key or null if none found.
+     */
     findOldestKey() {
         const keys = Object.keys(localStorage).filter((k) => k.startsWith('zen-clock-'));
         if (keys.length === 0) return null;

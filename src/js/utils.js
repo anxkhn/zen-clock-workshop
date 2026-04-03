@@ -130,7 +130,7 @@ export function isValidPattern(inhale, hold, exhale) {
 
 export function parseTimeString(timeStr) {
     const parts = timeStr.split(':').map(Number);
-    if (parts.length !== 3 || parts.some(isNaN)) {
+    if (parts.length !== 3 || parts.some(x => Number.isNaN(x))) {
         return null;
     }
     const [hours, minutes, seconds] = parts;

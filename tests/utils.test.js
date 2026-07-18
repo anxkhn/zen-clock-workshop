@@ -4,7 +4,6 @@ import {
     clamp,
     debounce,
     EventEmitter,
-    formatDate,
     formatTime,
     generateId,
     getDayOfYear,
@@ -80,7 +79,7 @@ describe('Utils Module', () => {
         const start = Date.now();
         await sleep(50);
         const elapsed = Date.now() - start;
-        expect(elapsed).toBeGreaterThanOrEqual(45);
+        expect(elapsed).toBeGreaterThan(44);
     });
 });
 
